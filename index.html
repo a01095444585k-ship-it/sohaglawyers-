@@ -1,6 +1,3 @@
-استفتاء نقابة محامين سوهاج 2026 - HTML كود
-وصور jpg.photo-group (بجانب الصور html.index يمكنك نسخ الكود التالي بالكامل وحفظه في ملف باسم
-.ثم فتحه في أي متصفح (jpg7.member إلى jpg1.member األعضاء من
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -33,4 +30,399 @@ background-color: var(--bg);
 color: var(--text);
 min-height: 100vh;
 line-height: 1.6;
+} /* شاشة الترحيب */
+#welcome-screen {
+position: relative;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 24px;
+background-image: linear-gradient(rgba(16, 39, 74, 0.78),
+rgba(16, 39, 74, 0.85)), url("group-photo.jpg");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+color: #ffffff;
 }
+.welcome-box {
+max-width: 520px;
+width: 100%;
+background: rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(8px);
+border: 1px solid rgba(255, 255, 255, 0.2);
+border-radius: 20px;
+padding: 36px 24px;
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+.welcome-badge {
+display: inline-block;
+background: var(--accent);
+color: #10274a;
+font-weight: 700;
+font-size: 0.9rem;
+padding: 6px 16px;
+border-radius: 999px;
+margin-bottom: 18px;
+}
+.welcome-box h1 { font-size: 1.75rem;
+font-weight: 800;
+margin-bottom: 14px;
+line-height: 1.45;
+}
+.welcome-box p {
+font-size: 1rem;
+color: #e2e8f0;
+margin-bottom: 28px;
+}
+.btn-primary {
+background: var(--accent);
+color: #10274a;
+border: none;
+padding: 14px 36px;
+border-radius: 12px;
+font-size: 1.1rem;
+font-weight: 800;
+cursor: pointer;
+transition: transform 0.15s ease, background 0.2s ease;
+width: 100%;
+max-width: 280px;
+}
+.btn-primary:hover {
+background: #d4aa35;
+transform: translateY(-1px);
+}
+/* شاشة االستفتاء */
+#survey-screen,
+#summary-screen {
+display: none;
+max-width: 680px;
+margin: 0 auto;
+padding: 20px 16px 48px;
+}
+.survey-header { background: var(--primary);
+color: #ffffff;
+padding: 20px;
+border-radius: 16px;
+text-align: center;
+margin-bottom: 20px;
+box-shadow: 0 8px 20px rgba(26, 60, 110, 0.2);
+}
+.survey-header h2 {
+font-size: 1.3rem;
+margin-bottom: 6px;
+}
+.survey-header p {
+font-size: 0.9rem;
+color: #cbd5e1;
+}
+/* بطاقة العضو */
+.member-card {
+position: relative;
+overflow: hidden;
+background: var(--card-bg);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 20px;
+margin-bottom: 18px;
+box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+/* صورة العضو الشفافة أسفل أسئلة التقييم */
+.member-watermark {
+display: block;
+margin: 14px auto 0;
+width: 140px;
+height: 140px;
+object-fit: cover;
+border-radius: 14px;
+opacity: 0.2;
+pointer-events: none; }
+.member-content {
+position: relative;
+z-index: 1;
+}
+.member-index {
+font-size: 0.8rem;
+font-weight: 700;
+color: var(--accent);
+margin-bottom: 4px;
+}
+.member-name {
+font-size: 1.2rem;
+font-weight: 800;
+color: var(--primary-dark);
+margin-bottom: 4px;
+}
+.member-role {
+font-size: 0.9rem;
+color: var(--muted);
+margin-bottom: 14px;
+}
+/* خيارات التقييم */
+.rating-group {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+margin-bottom: 14px;
+}
+.rating-option {
+display: block;
+cursor: pointer;
+}
+.rating-option input { display: none;
+}
+.rating-label {
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 10px 8px;
+border: 2px solid var(--border);
+border-radius: 10px;
+font-weight: 700;
+font-size: 0.95rem;
+background: #f8fafc;
+transition: all 0.2s ease;
+}
+.rating-option input[value="ممتاز[":checked + .rating-label {
+border-color: var(--success);
+background: rgba(22, 163, 74, 0.12);
+color: var(--success);
+}
+.rating-option input[value="جيد[":checked + .rating-label {
+border-color: var(--good);
+background: rgba(37, 99, 235, 0.12);
+color: var(--good);
+}
+.rating-option input[value="مقبول[":checked + .rating-label {
+border-color: var(--acceptable);
+background: rgba(217, 119, 6, 0.12);
+color: var(--acceptable);
+}
+/* حقل التعليق */
+.comment-label {
+display: block;
+font-size: 0.92rem;
+font-weight: 700;
+color: var(--text);
+margin-bottom: 6px; }
+.comment-input {
+width: 100%;
+padding: 10px 12px;
+border: 1.5px solid var(--border);
+border-radius: 10px;
+font-size: 0.95rem;
+resize: vertical;
+min-height: 70px;
+background: rgba(255, 255, 255, 0.85);
+}
+.comment-input:focus {
+outline: none;
+border-color: var(--primary);
+}
+.btn-submit {
+width: 100%;
+background: var(--primary);
+color: #ffffff;
+border: none;
+padding: 15px;
+border-radius: 12px;
+font-size: 1.1rem;
+font-weight: 800;
+cursor: pointer;
+margin-top: 8px;
+}
+.btn-submit:hover {
+background: var(--primary-dark);
+}
+/* شاشة الملخص */
+.summary-card {
+background: var(--card-bg);
+border-radius: 16px;
+padding: 20px;
+border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+margin-bottom: 16px;
+}
+.summary-item {
+padding: 12px 0;
+border-bottom: 1px solid var(--border);
+}
+.summary-item:last-child {
+border-bottom: none;
+}
+.summary-rating {
+display: inline-block;
+font-weight: 700;
+font-size: 0.85rem;
+padding: 2px 10px;
+border-radius: 999px;
+background: #e2e8f0;
+margin-right: 8px;
+}
+.error-msg {
+color: #dc2626;
+font-weight: 700;
+text-align: center;
+margin-bottom: 12px;
+display: none;
+}
+@media (max-width: 480px) {
+.welcome-box h1 {
+font-size: 1.45rem;
+}
+.member-watermark {
+width: 100px;
+height: 100px;
+}
+}
+</style> </head>
+<body>
+<-- الشاشة الترحيبية األولى --!>
+<section id="welcome-screen">
+<div class="welcome-box">
+<div class="welcome-badge">2026 • سوهاج محامين نقابة>/div>
+<1h/<أهالً بك في استفتاء نقابة محامين سوهاج لسنة 2026<1h<
+نشكركم على مشاركتكم في تقييم أداء السادة أعضاء المجلس السبعة. رأيكم<p<
+<p/<.يساعدنا في تطوير العمل النقابي
+<button class="btn-primary" onclick="startSurvey()">االستفتاء ابدأ
+<button/<اآلن
+</div>
+</section>
+<-- شاشة التقييم --!>
+<section id="survey-screen">
+<div class="survey-header">
+<2h/<تقييم أعضاء مجلس النقابة<2h<
+<p/<اختر التقييم المناسب لكل عضو واكتب كلمتين إن رغبت<p<
+</div>
+<div id="members-container"></div>
+<div id="error-msg" class="error-msg">قبل األعضاء لجميع تقييم اختيار يرجى
+<div/<.عرض الملخص
+<button class="btn-submit" onclick="submitSurvey()">ملخص عرض
+<button/<التقييم
+</section>
+<-- شاشة الملخص النهائي --!>
+<section id="summary-screen">
+<div class="survey-header">
+<2h/<ملخص استفتاء نقابة محامين سوهاج 2026<2h<
+<p/)<تم تسجيل تقييمك بنجاح )عرض محلي<p<
+</div>
+<div id="summary-results" class="summary-card"></div>
+<button class="btn-primary" style="max-width: 100%;"
+onclick="restartSurvey()">االستفتاء إعادة>/button>
+</section> <script>
+عدّل أسماء األعضاء، مناصبهم، ومسارات الصور الفردية هنا //
+const members = [
+,"عضو مجلس النقابة" :role ,"األستاذ / اسم العضو األول" :name 1, :id{ 
+image: "member1.jpg" },
+,"عضو مجلس النقابة" :role ,"األستاذ / اسم العضو الثاني" :name 2, :id{ 
+image: "member2.jpg" },
+,"عضو مجلس النقابة" :role ,"األستاذ / اسم العضو الثالث" :name 3, :id{ 
+image: "member3.jpg" },
+,"عضو مجلس النقابة" :role ,"األستاذ / اسم العضو الرابع" :name 4, :id{ 
+image: "member4.jpg" },
+,"عضو مجلس النقابة" :role ,"األستاذ / اسم العضو الخامس" :name 5, :id{ 
+image: "member5.jpg" },
+,"عضو مجلس النقابة" :role ,"األستاذ / اسم العضو السادس" :name 6, :id{ 
+image: "member6.jpg" },
+,"عضو مجلس النقابة" :role ,"األستاذ / اسم العضو السابع" :name 7, :id{ 
+image: "member7.jpg" }
+];
+function renderMembers() {
+const container = document.getElementById("members-
+container");
+container.innerHTML = members.map((m, idx) => `
+<div class="member-card">
+<div class="member-content">
+<div class="member-index">رقم عضو $}idx + 1} من $
+{members.length}</div>
+<div class="member-name">${m.name}</div>
+<div class="member-role">${m.role}</div>
+<div class="rating-group">
+<label class="rating-option">
+<input type="radio" name="rating-${m.id}"
+</ "ممتاز"=value
+<span class="rating-label">ممتاز>/span>
+</label>
+<label class="rating-option">
+<input type="radio" name="rating-${m.id}"
+</ "جيد"=value
+<span class="rating-label">جيد>/span>
+</label> <label class="rating-option">
+<input type="radio" name="rating-${m.id}"
+</ "مقبول"=value
+<span class="rating-label">مقبول>/span>
+</label>
+</div>
+<label class="comment-label" for="comment-${m.id}">اكتب
+<label/<كلمتين للعضو
+<textarea
+id="comment-${m.id}"
+class="comment-input"
+"...اكتب كلمتين أو مالحظة قصيرة للعضو"=placeholder
+></textarea>
+<img class="member-watermark" src="${m.image}" alt="$
+{m.name}" onerror="this.style.display='none'" />
+</div>
+</div>
+`).join("");
+}
+function startSurvey() {
+document.getElementById("welcome-screen").style.display =
+"none";
+document.getElementById("survey-screen").style.display =
+"block";
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function submitSurvey() {
+const errorMsg = document.getElementById("error-msg");
+const results = [];
+for (const m of members) {
+const selected = document.querySelector(`input[name="rating-
+${m.id}"]:checked`);
+if (!selected) {
+errorMsg.style.display = "block";
+return;
+} const comment = document.getElementById(`comment-${m.id}
+`).value.trim();
+results.push({
+name: m.name,
+rating: selected.value,
+"ال يوجد تعليق" || comment :comment
+});
+}
+errorMsg.style.display = "none";
+const summaryContainer = document.getElementById("summary-
+results");
+summaryContainer.innerHTML = results.map(r => `
+<div class="summary-item">
+<div>
+<strong>${r.name}</strong>
+<span class="summary-rating">${r.rating}</span>
+</div>
+<div style="color: #475569; font-size: 0.92rem; margin-
+top: 4px;">
+التعليق: $}r.comment}
+</div>
+</div>
+`).join("");
+document.getElementById("survey-screen").style.display =
+"none";
+document.getElementById("summary-screen").style.display =
+"block";
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function restartSurvey() {
+document.querySelectorAll('input[type="radio"]').forEach(el =>
+el.checked = false);
+document.querySelectorAll("textarea").forEach(el => el.value =
+"");
+document.getElementById("summary-screen").style.display =
+"none";
+document.getElementById("welcome-screen").style.display =
+"flex"; window.scrollTo({ top: 0, behavior: "smooth" });
+}
+renderMembers();
+</script>
+</body>
+</html>
