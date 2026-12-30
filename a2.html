@@ -1,0 +1,552 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;استفتاء نقابة محامين سوهاج 2026&lt;/title&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet" /&gt;
+  &lt;style&gt;
+    :root {
+      --navy: #0f2544;
+      --navy-dark: #09172c;
+      --gold: #c9a227;
+      --gold-light: #e7c966;
+      --cream: #f8f6f0;
+      --card-bg: #ffffff;
+      --text: #1c2430;
+      --muted: #64748b;
+      --excellent: #15803d;
+      --very-good: #0284c7;
+      --good: #ca8a04;
+      --fair: #ea580c;
+      --weak: #dc2626;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(15, 37, 68, 0.14);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #f3efe6 0%, #e7edf5 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    /* ========== الشاشة الترحيبية ========== */
+    .welcome-screen {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(9, 23, 44, 0.78) 0%, rgba(15, 37, 68, 0.88) 100%),
+        url("images/council-group.jpg") center / cover no-repeat,
+        linear-gradient(135deg, var(--navy-dark), var(--navy));
+      overflow: hidden;
+    }
+    .welcome-card {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 26px;
+      padding: 48px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(201, 162, 39, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .welcome-card h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    .welcome-card p {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      max-width: 580px;
+      margin: 0 auto 30px;
+    }
+    .btn-primary {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #b08819);
+      color: var(--navy-dark);
+      font-size: 1.12rem;
+      font-weight: 800;
+      padding: 14px 40px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(201, 162, 39, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(201, 162, 39, 0.45);
+    }
+    /* ========== شاشة الاستفتاء ========== */
+    .survey-screen {
+      display: none;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .survey-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border-bottom: 4px solid var(--gold);
+    }
+    .survey-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .survey-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .progress-info {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width 0.3s ease;
+    }
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    /* ========== بطاقة تقييم العضو بخلفية الصورة الشفافة ========== */
+    .member-card {
+      position: relative;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15, 37, 68, 0.08);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .member-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201, 162, 39, 0.55);
+    }
+    /* صورة العضو كخلفية خفيفة جداً (شفافة) */
+    .member-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--member-photo);
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.13;
+      filter: grayscale(15%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .member-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.94) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .member-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(15, 37, 68, 0.16);
+    }
+    .member-index {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 2px solid var(--gold);
+    }
+    .member-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+    .rating-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .rating-options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .rating-option {
+      position: relative;
+    }
+    .rating-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .rating-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.86);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 46px;
+    }
+    .rating-option input:checked + label[data-score="5"] {
+      background: var(--excellent);
+      border-color: var(--excellent);
+      color: #fff;
+    }
+    .rating-option input:checked + label[data-score="4"] {
+      background: var(--very-good);
+      border-color: var(--very-good);
+      color: #fff;
+    }
+    .rating-option input:checked + label[data-score="3"] {
+      background: var(--good);
+      border-color: var(--good);
+      color: #fff;
+    }
+    .rating-option input:checked + label[data-score="2"] {
+      background: var(--fair);
+      border-color: var(--fair);
+      color: #fff;
+    }
+    .rating-option input:checked + label[data-score="1"] {
+      background: var(--weak);
+      border-color: var(--weak);
+      color: #fff;
+    }
+    .notes-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      resize: vertical;
+      min-height: 42px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .notes-input:focus {
+      border-color: var(--navy);
+    }
+    .actions-bar {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .btn-secondary {
+      appearance: none;
+      border: 2px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 12px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+    /* ========== شاشة النتائج ========== */
+    .results-screen {
+      display: none;
+      max-width: 900px;
+      margin: 36px auto;
+      padding: 0 18px 60px;
+    }
+    .results-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--gold);
+    }
+    .results-card h2 {
+      color: var(--navy-dark);
+      font-size: 1.7rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .results-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+    .results-table th,
+    .results-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+    .results-table th {
+      background: var(--navy);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    @media (max-width: 480px) {
+      .welcome-card {
+        padding: 34px 20px;
+      }
+      .rating-options {
+        gap: 4px;
+      }
+      .rating-option label {
+        font-size: 0.72rem;
+        padding: 7px 2px;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- 1. الشاشة الترحيبية --&gt;
+  &lt;section id="welcomeScreen" class="welcome-screen"&gt;
+    &lt;div class="welcome-card"&gt;
+      &lt;div class="badge"&gt;الاستفتاء السنوي للأعضاء • 2026&lt;/div&gt;
+      &lt;h1&gt;استفتاء نقابة محامين سوهاج 2026&lt;/h1&gt;
+      &lt;p&gt;
+        يسعدنا مشاركتكم في تقييم أداء السادة أعضاء مجلس نقابة محامين سوهاج بكل موضوعية وشفافية.
+        رأيكم يسهم في دعم العمل النقابي والارتقاء بالخدمات المقدمة للسادة المحامين.
+      &lt;/p&gt;
+      &lt;button class="btn-primary" onclick="startSurvey()"&gt;ابدأ الاستفتاء الآن&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;!-- 2. شاشة قوالب التقييم --&gt;
+  &lt;main id="surveyScreen" class="survey-screen"&gt;
+    &lt;header class="survey-header"&gt;
+      &lt;div class="survey-header-top"&gt;
+        &lt;h2&gt;تقييم أعضاء مجلس نقابة محامين سوهاج&lt;/h2&gt;
+        &lt;div id="progressInfo" class="progress-info"&gt;تم تقييم 0 من 14 عضواً&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="progress-bar-wrap"&gt;
+        &lt;div id="progressBar" class="progress-bar-fill"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;form id="surveyForm" onsubmit="submitSurvey(event)"&gt;
+      &lt;div id="membersGrid" class="members-grid"&gt;&lt;/div&gt;
+      &lt;div class="actions-bar"&gt;
+        &lt;button type="submit" class="btn-primary"&gt;اعتماد التقييم وعرض الملخص&lt;/button&gt;
+        &lt;button type="button" class="btn-secondary" onclick="goHome()"&gt;العودة للشاشة الترحيبية&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+  &lt;!-- 3. شاشة ملخص النتائج --&gt;
+  &lt;section id="resultsScreen" class="results-screen"&gt;
+    &lt;div class="results-card"&gt;
+      &lt;h2&gt;شكراً لمشاركتكم في الاستفتاء&lt;/h2&gt;
+      &lt;p class="results-subtitle"&gt;فيما يلي ملخص تقييماتكم المسجلة للسادة أعضاء المجلس:&lt;/p&gt;
+      &lt;div style="overflow-x:auto;"&gt;
+        &lt;table class="results-table"&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;#&lt;/th&gt;
+              &lt;th&gt;الاسم&lt;/th&gt;
+              &lt;th&gt;التقييم&lt;/th&gt;
+              &lt;th&gt;الملاحظات&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody id="resultsBody"&gt;&lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;div class="actions-bar"&gt;
+        &lt;button type="button" class="btn-primary" onclick="editSurvey()"&gt;تعديل التقييمات&lt;/button&gt;
+        &lt;button type="button" class="btn-secondary" onclick="resetSurvey()"&gt;بدء استفتاء جديد&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;script&gt;
+    const members = [
+      { id: 1,  name: "النائب أحمد حلمي الشريف",      photo: "images/member-01.jpg" },
+      { id: 2,  name: "الأستاذ علاء عاشور",           photo: "images/member-02.jpg" },
+      { id: 3,  name: "الأستاذ محمد فواز",            photo: "images/member-03.jpg" },
+      { id: 4,  name: "الدكتور علي الأمير أبو علام",   photo: "images/member-04.jpg" },
+      { id: 5,  name: "الأستاذ محمود أبو عوض",        photo: "images/member-05.jpg" },
+      { id: 6,  name: "الأستاذ أحمد كمّال نصر",        photo: "images/member-06.jpg" },
+      { id: 7,  name: "الأستاذ عبد الله بخيت",        photo: "images/member-07.jpg" },
+      { id: 8,  name: "الأستاذ أيمن خلف",             photo: "images/member-08.jpg" },
+      { id: 9,  name: "الأستاذ أحمد صلاح أبو ربيع",   photo: "images/member-09.jpg" },
+      { id: 10, name: "الأستاذ أحمد عبد الحميد",      photo: "images/member-10.jpg" },
+      { id: 11, name: "الأستاذ ثروت فتح الله",        photo: "images/member-11.jpg" },
+      { id: 12, name: "الأستاذ أبو مدين مهدي",        photo: "images/member-12.jpg" },
+      { id: 13, name: "الأستاذ وليد حمد",             photo: "images/member-13.jpg" },
+      { id: 14, name: "الأستاذ عبد الرحمن شكر",       photo: "images/member-14.jpg" }
+    ];
+    const ratingOptions = [
+      { score: 5, label: "ممتاز",     color: "#15803d" },
+      { score: 4, label: "جيد جداً",  color: "#0284c7" },
+      { score: 3, label: "جيد",       color: "#ca8a04" },
+      { score: 2, label: "مقبول",     color: "#ea580c" },
+      { score: 1, label: "ضعيف",      color: "#dc2626" }
+    ];
+    const grid = document.getElementById("membersGrid");
+    function renderMembers() {
+      grid.innerHTML = members.map(function(m, idx) {
+        return '&lt;article class="member-card" style="--member-photo: url('' + m.photo + '');"&gt;' +
+          '&lt;div class="member-header"&gt;' +
+            '&lt;div class="member-index"&gt;' + (idx + 1) + '&lt;/div&gt;' +
+            '&lt;h3 class="member-name"&gt;' + m.name + '&lt;/h3&gt;' +
+          '&lt;/div&gt;' +
+          '&lt;span class="rating-label"&gt;اختر التقييم المناسب:&lt;/span&gt;' +
+          '&lt;div class="rating-options"&gt;' +
+            ratingOptions.map(function(opt) {
+              return '&lt;div class="rating-option"&gt;' +
+                '&lt;input type="radio" id="m' + m.id + '-s' + opt.score + '" name="rating-' + m.id + '" value="' + opt.score + '" onchange="updateProgress()"/&gt;' +
+                '&lt;label for="m' + m.id + '-s' + opt.score + '" data-score="' + opt.score + '"&gt;' + opt.label + '&lt;/label&gt;' +
+              '&lt;/div&gt;';
+            }).join('') +
+          '&lt;/div&gt;' +
+          '&lt;textarea class="notes-input" name="notes-' + m.id + '" placeholder="ملاحظات اختيارية حول الأداء..."&gt;&lt;/textarea&gt;' +
+        '&lt;/article&gt;';
+      }).join('');
+    }
+    function updateProgress() {
+      let rated = 0;
+      members.forEach(function(m) {
+        if (document.querySelector('input[name="rating-' + m.id + '"]:checked')) {
+          rated++;
+        }
+      });
+      const pct = Math.round((rated / members.length) * 100);
+      document.getElementById("progressInfo").textContent = "تم تقييم " + rated + " من " + members.length + " عضواً (" + pct + "%)";
+      document.getElementById("progressBar").style.width = pct + "%";
+    }
+    function startSurvey() {
+      document.getElementById("welcomeScreen").style.display = "none";
+      document.getElementById("resultsScreen").style.display = "none";
+      document.getElementById("surveyScreen").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function goHome() {
+      document.getElementById("surveyScreen").style.display = "none";
+      document.getElementById("resultsScreen").style.display = "none";
+      document.getElementById("welcomeScreen").style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function editSurvey() {
+      document.getElementById("resultsScreen").style.display = "none";
+      document.getElementById("surveyScreen").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function resetSurvey() {
+      document.getElementById("surveyForm").reset();
+      updateProgress();
+      startSurvey();
+    }
+    function submitSurvey(e) {
+      e.preventDefault();
+      const tbody = document.getElementById("resultsBody");
+      tbody.innerHTML = members.map(function(m, idx) {
+        const selected = document.querySelector('input[name="rating-' + m.id + '"]:checked');
+        const noteInput = document.querySelector('textarea[name="notes-' + m.id + '"]');
+        const note = noteInput ? noteInput.value.trim() : "";
+        let badge = '&lt;span style="color:#64748b;"&gt;لم يُقيَّم&lt;/span&gt;';
+        if (selected) {
+          const opt = ratingOptions.find(function(o) { return o.score === Number(selected.value); });
+          badge = '&lt;span class="pill" style="background:' + opt.color + ';"&gt;' + opt.label + '&lt;/span&gt;';
+        }
+        return '&lt;tr&gt;' +
+          '&lt;td&gt;' + (idx + 1) + '&lt;/td&gt;' +
+          '&lt;td&gt;&lt;strong&gt;' + m.name + '&lt;/strong&gt;&lt;/td&gt;' +
+          '&lt;td&gt;' + badge + '&lt;/td&gt;' +
+          '&lt;td&gt;' + (note || "—") + '&lt;/td&gt;' +
+        '&lt;/tr&gt;';
+      }).join('');
+      document.getElementById("surveyScreen").style.display = "none";
+      document.getElementById("resultsScreen").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    renderMembers();
+    updateProgress();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
